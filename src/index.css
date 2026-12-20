@@ -1,0 +1,229 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #f6f7f9;
+    color: #0f172a;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Smooth biomechanical SVG exercise animations */
+@keyframes pulse-motion {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(10px);
+  }
+}
+
+@keyframes squat-bob {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  50% {
+    transform: translateY(12px) scaleY(0.88);
+  }
+}
+
+@keyframes lunge-dip {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(11px) translateX(-2px);
+  }
+}
+
+@keyframes press-up {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes plank-breathe {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.5px);
+  }
+}
+
+@keyframes hinge-tilt {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(22deg);
+  }
+}
+
+@keyframes crunch-curl {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0px);
+  }
+  50% {
+    transform: rotate(-18deg) translateY(-6px);
+  }
+}
+
+@keyframes climber-left {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(-18px) translateY(-5px);
+  }
+}
+
+@keyframes climber-right {
+  0%, 100% {
+    transform: translateX(-18px) translateY(-5px);
+  }
+  50% {
+    transform: translateX(0px) translateY(0px);
+  }
+}
+
+@keyframes jack-arms {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(-115deg);
+  }
+}
+
+@keyframes jack-arms-right {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(115deg);
+  }
+}
+
+@keyframes stretch-sway {
+  0%, 100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(10deg);
+  }
+}
+
+.anim-squat {
+  transform-origin: 100px 140px;
+  animation: squat-bob 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.anim-lunge {
+  transform-origin: 100px 140px;
+  animation: lunge-dip 2.3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.anim-press {
+  animation: press-up 2.1s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.anim-plank {
+  animation: plank-breathe 2.6s ease-in-out infinite;
+}
+
+.anim-hinge {
+  transform-origin: 96px 104px;
+  animation: hinge-tilt 2.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.anim-crunch {
+  transform-origin: 112px 132px;
+  animation: crunch-curl 2.0s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+.anim-climber-l {
+  animation: climber-left 1.05s ease-in-out infinite;
+}
+
+.anim-climber-r {
+  animation: climber-right 1.05s ease-in-out infinite;
+}
+
+.anim-jack-l {
+  transform-origin: 92px 68px;
+  animation: jack-arms 1.15s ease-in-out infinite;
+}
+
+.anim-jack-r {
+  transform-origin: 108px 68px;
+  animation: jack-arms-right 1.15s ease-in-out infinite;
+}
+
+.anim-stretch {
+  transform-origin: 100px 115px;
+  animation: stretch-sway 3.2s ease-in-out infinite;
+}
+
+.anim-bob {
+  animation: pulse-motion 1.9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-squat,
+  .anim-lunge,
+  .anim-press,
+  .anim-plank,
+  .anim-hinge,
+  .anim-crunch,
+  .anim-climber-l,
+  .anim-climber-r,
+  .anim-jack-l,
+  .anim-jack-r,
+  .anim-stretch,
+  .anim-bob {
+    animation: none;
+  }
+}
+
+/* Smooth page enter transition */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}

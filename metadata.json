@@ -1,0 +1,6 @@
+{
+  "name": "Ritmo5",
+  "description": "Entrenamiento físico inteligente de lunes a viernes con rutinas adaptadas, recordatorios automáticos y seguimiento de progreso.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
